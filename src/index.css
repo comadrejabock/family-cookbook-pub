@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 155 35% 26%;
+    --primary-foreground: 40 33% 97%;
+
+    --secondary: 40 20% 94%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 40 20% 94%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 16 62% 57%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 36 18% 88%;
+    --input: 36 18% 88%;
+    --ring: 155 35% 26%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 40 33% 97%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 155 35% 26%;
+    --sidebar-primary-foreground: 40 33% 97%;
+    --sidebar-accent: 40 20% 94%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 36 18% 88%;
+    --sidebar-ring: 155 35% 26%;
+
+    /* Semantic recipe tag colors */
+    --tag-meats-bg: 0 64% 30%;
+    --tag-meats-fg: 0 80% 94%;
+    --tag-salads-bg: 144 60% 20%;
+    --tag-salads-fg: 144 47% 91%;
+    --tag-desserts-bg: 33 60% 28%;
+    --tag-desserts-fg: 40 85% 93%;
+    --tag-soups-bg: 213 52% 24%;
+    --tag-soups-fg: 214 80% 92%;
+    --tag-vegetarian-bg: 276 90% 20%;
+    --tag-vegetarian-fg: 276 70% 94%;
+    --tag-pantry-bg: 16 62% 57%;
+    --tag-pantry-fg: 0 0% 100%;
+
+    --shadow-card: 0 4px 16px rgba(0,0,0,0.08);
+
+    --font-heading: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Reading Comfort Levels */
+html.comfort-normal {
+  font-size: 16px;
+}
+html.comfort-large {
+  font-size: 18px;
+}
+html.comfort-large .recipe-body-text {
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+html.comfort-xlarge {
+  font-size: 20px;
+}
+html.comfort-xlarge .recipe-body-text {
+  font-size: 1.3rem;
+  line-height: 1.9;
+}
+/* Cooking mode always bumps up */
+.cooking-mode-text {
+  font-size: 1.15em;
+  line-height: 1.7;
+}
+html.comfort-large .cooking-mode-text {
+  font-size: 1.3em;
+  line-height: 1.8;
+}
+html.comfort-xlarge .cooking-mode-text {
+  font-size: 1.5em;
+  line-height: 2;
+}
+
+@layer components {
+  .recipe-card {
+    @apply bg-card rounded-2xl border border-border p-0 overflow-hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .recipe-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+
+  .tag-pill {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide;
+  }
+
+  .tag-meats { background: hsl(var(--tag-meats-bg)); color: hsl(var(--tag-meats-fg)); }
+  .tag-salads { background: hsl(var(--tag-salads-bg)); color: hsl(var(--tag-salads-fg)); }
+  .tag-desserts { background: hsl(var(--tag-desserts-bg)); color: hsl(var(--tag-desserts-fg)); }
+  .tag-soups { background: hsl(var(--tag-soups-bg)); color: hsl(var(--tag-soups-fg)); }
+  .tag-vegetarian { background: hsl(var(--tag-vegetarian-bg)); color: hsl(var(--tag-vegetarian-fg)); }
+  .tag-pantry { background: hsl(var(--tag-pantry-bg)); color: hsl(var(--tag-pantry-fg)); }
+
+  .pantry-pill {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium;
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+
+  @keyframes pulse-mic {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+  .mic-pulse {
+    animation: pulse-mic 1s infinite;
+  }
+}
+
+@media print {
+  nav, .no-print, button, .pantry-drawer {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .print-page-break {
+    page-break-before: always;
+  }
+}
