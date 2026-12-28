@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798386860452,
+      "tag": "0000_restrict_selected_access_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798387068381,
+      "tag": "0001_restrict_subcategory_visibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798387141866,
+      "tag": "0002_restrict_category_visibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798387232365,
+      "tag": "0003_bind_dish_photo_uploads_to_owner",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798387709335,
+      "tag": "0004_private_family_photos_and_shared_books",
+      "breakpoints": true
+    }
+  ]
+}
